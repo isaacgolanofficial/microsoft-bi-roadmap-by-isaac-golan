@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL 300 and DP 700 Diagnostic Quiz by Isaac Golan</title>
+<meta name="description" content="Free diagnostic quiz. Find your weak domain score for PL 300 or DP 700, get the exam skills map, then unlock your course offer.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6fb;color:#17233b;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:32px 18px 56px}.card{background:#fff;border:1px solid #dbe2ef;border-radius:18px;padding:30px;box-shadow:0 12px 34px rgba(23,35,59,.08)}
+h1{font-size:38px;line-height:1.15;margin:0 0 12px}h2{margin-top:0}.lead{font-size:18px;color:#43536e}.badge{display:inline-block;background:#e8eefc;color:#244a9c;font-weight:700;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:30px}.card{padding:22px}}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:700;text-decoration:none;display:inline-block;text-align:center}
+.exam{background:#eef3ff;color:#17233b;border:2px solid #c9d8fb;width:100%}.exam:hover{border-color:#3563d8}.exam strong{display:block;font-size:24px;margin-bottom:6px}
+.primary{background:#c75b39;color:#fff}.secondary{background:#244a9c;color:#fff}.ghost{background:#eef1f7;color:#17233b}
+.progress{height:10px;background:#e5eaf3;border-radius:999px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;background:#3563d8;width:0;transition:width .3s}
+.option{display:block;border:1px solid #cfd9ea;border-radius:12px;padding:13px 15px;margin:10px 0;cursor:pointer}.option:hover{background:#f4f7ff}.option input{margin-right:10px}
+.domain{margin:16px 0}.domainhead{display:flex;justify-content:space-between;gap:12px;font-weight:700}.track{height:14px;background:#e5eaf3;border-radius:999px;overflow:hidden}.fill{height:100%;background:#2e9e6b}.fill.weak{background:#c75b39}
+.callout{background:#fff6f1;border:1px solid #f0c9b8;border-radius:14px;padding:18px;margin:20px 0}.hidden{display:none}.small{font-size:14px;color:#5a6a84}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+footer{font-size:14px;color:#5a6a84;margin-top:22px}.review{border-top:1px solid #e5eaf3;padding:14px 0}.ok{color:#1d7a4c;font-weight:700}.bad{color:#b24324;font-weight:700}
+</style>
+</head>
+<body><main class="wrap"><section class="card">
+<div id="start">
+<span class="badge">Free diagnostic quiz</span>
+<h1>Find your weak domain before you study more.</h1>
+<p class="lead">Answer 10 questions for PL 300 or DP 700. You will get a score for every exam domain, see your weakest domain first, get the free exam skills map by email, and only then unlock your course offer.</p>
+<div class="grid">
+<button class="exam" onclick="startQuiz('pl300')"><strong>PL 300</strong>Microsoft Power BI Data Analyst</button>
+<button class="exam" onclick="startQuiz('dp700')"><strong>DP 700</strong>Microsoft Fabric Data Engineer</button>
+</div>
+<p class="small">No account is needed for the quiz. Your answers stay in your browser. The skills map is delivered through Kit after you subscribe with your email.</p>
+</div>
+<div id="quiz" class="hidden">
+<p class="small" id="qmeta"></p><div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="question"></h2><div id="options"></div>
+<p class="bad hidden" id="warn">Choose one answer to continue.</p>
+<div class="actions"><button class="ghost" id="back" onclick="goBack()">Back</button><button class="secondary" id="next" onclick="goNext()">Next question</button></div>
+</div>
+<div id="results" class="hidden">
+<span class="badge">Your diagnostic result</span>
+<h2 id="scoreTitle"></h2><p id="scoreText" class="lead"></p><div id="domains"></div>
+<div class="callout"><h3 id="weakTitle"></h3><p id="weakText"></p></div>
+<h3>Step 1. Get the free skills map by email</h3>
+<p>Subscribe on Kit to receive the PL 300 and DP 700 Exam Skills Map. It shows the skills, traps and a 14 day sprint for focused study.</p>
+<div class="actions"><a class="btn primary" href="https://isaac-golan.kit.com/pl300dp700skillsmap" target="_blank" rel="noopener">Email me the skills map</a></div>
+<h3>Step 2. Unlock your course offer</h3>
+<p id="gateText">Your offer stays locked until you finish the quiz and open the skills map signup. Then confirm below to reveal it.</p>
+<div class="actions"><button class="secondary" id="unlock" onclick="unlockOffer()">I opened the skills map signup. Reveal my offer</button></div>
+<div id="offer" class="callout hidden"><h3 id="offerTitle"></h3><p id="offerText"></p><a class="btn primary" id="offerLink" href="#" target="_blank" rel="noopener sponsored">Open my course offer on Udemy</a><p class="small">Check the final price and coupon terms on Udemy before you enroll.</p></div>
+<div class="actions"><button class="ghost" onclick="location.reload()">Take the other quiz</button></div>
+<h3>Answer review</h3><div id="review"></div>
+</div>
+</section>
+<footer><p>Disclosure. Isaac Golan is the instructor of the paid Udemy courses linked on this page and earns revenue when you enroll through these links. This free quiz is an independent study aid and is not affiliated with or endorsed by Microsoft. Exam names belong to their owner. Coupon availability and course pricing can change on Udemy.</p><p>Built by Isaac Golan through Online BI Academy.</p></footer>
+</main>
+<script>
+const QUIZZES={
+pl300:{name:"PL 300",offerTitle:"Your PL 300 coupon is unlocked",offerText:"Use this coupon link for the PL 300 Microsoft Power BI Data Analyst Certification Prep course by Isaac Golan.",urlParts:["https://www.udemy.com/course/pl","300","microsoft","power","bi","data","analyst","certification","prep","2027/?couponCode=513F049617E673689BB1"],joiner:"-",questions:[
+["Prepare the data","You must combine January sales and February sales tables with the same columns into one table in Power Query. What should you use?",["Merge queries","Append queries","Pivot column","Group by"],1,"Append stacks rows from tables with matching columns. Merge joins columns by a key."],
+["Prepare the data","A date column contains text values such as 2026.01.15 and some blanks. What is the safest first step before changing the type to Date?",["Remove all rows with errors","Replace the dots with a recognized separator and handle blanks","Sort the column","Add an index column"],1,"Clean the format and blanks first so the type conversion does not create avoidable errors."],
+["Prepare the data","Why does query folding matter when you connect to a SQL database?",["It hides the source tables","It pushes transformations to the source so less data moves","It creates DAX measures automatically","It removes the need for credentials"],1,"Query folding lets the source do the work and usually improves refresh performance."],
+["Model the data","In a star schema, where do sales amount and quantity belong?",["In a dimension table","In the fact table","In a date table only","In a disconnected table"],1,"Facts hold measurable events. Dimensions hold descriptive attributes used for filtering."],
+["Model the data","What does CALCULATE do in DAX?",["It changes the filter context for an expression","It loads data from the source","It formats a visual","It creates a relationship"],0,"CALCULATE evaluates an expression in a modified filter context."],
+["Model the data","What is a common risk of bidirectional cross filtering between many tables?",["Reports always load faster","Ambiguous filter paths and unexpected results","DAX stops working","Row level security is removed"],1,"Bidirectional filtering can create ambiguity and performance problems. Use it with care."],
+["Visualize and analyze","You want users to right click a customer and open a detail page filtered to that customer. What feature do you use?",["Drillthrough","Bookmarks only","Quick measure","Data alerts"],0,"Drillthrough passes the selected context to a detail page."],
+["Visualize and analyze","A report page must show whether monthly revenue met a target and how far it is from the target. Which visual fits best?",["KPI visual","Slicer","Map","Decomposition tree"],0,"A KPI visual compares a value with a target and shows status."],
+["Manage and secure","For dynamic row level security based on the signed in user, which DAX function is commonly used in the role filter?",["USERPRINCIPALNAME","SELECTEDVALUE","ALL","FORMAT"],0,"USERPRINCIPALNAME returns the signed in user identity for dynamic security."],
+["Manage and secure","A workspace Viewer in the Power BI service can do what by default?",["Edit reports and datasets","View content but not edit it","Delete the workspace","Change capacity settings"],1,"Viewers consume content. Contributors and higher roles can edit." ] ]},
+dp700:{name:"DP 700",offerTitle:"Your DP 700 course link is unlocked",offerText:"Use this link for the DP 700 Microsoft Fabric Data Engineer course by Isaac Golan on Udemy.",urlParts:["https://www.udemy.com/course/microsoft","fabric","data","engineering","hands","on","bootcamp/?referralCode=70135D0F5C7D2CE9A44C"],joiner:"-",questions:[
+["Implement and manage","What must a Fabric workspace be assigned to so Fabric items can run with Fabric compute?",["A Fabric capacity","A Power BI report","A Git branch","A semantic model"],0,"Fabric workspaces run on a Fabric capacity."],
+["Implement and manage","You need a lakehouse for files and tables plus a SQL analytics endpoint for read queries. What do you create?",["A lakehouse","An eventstream","A dataflow only","A dashboard"],0,"A lakehouse stores files and Delta tables and exposes a SQL analytics endpoint."],
+["Implement and manage","What does a OneLake shortcut let you do?",["Copy data into every workspace","Reference data in another location without copying it","Delete the source data","Replace all pipelines"],1,"Shortcuts reference data where it lives, so you avoid extra copies."],
+["Ingest and transform","You need scheduled ingestion with control flow, retries and parameters across several copy steps. What fits best?",["A data pipeline","A KPI visual","A shortcut","A semantic model"],0,"Pipelines orchestrate activities with control flow, parameters and retry settings."],
+["Ingest and transform","In a Fabric notebook, which format gives ACID transactions and time travel for lakehouse tables?",["CSV","Delta","JSON lines","Parquet with no log"],1,"Delta adds a transaction log, ACID behavior and time travel."],
+["Ingest and transform","Streaming events must land in a KQL database for near real time queries. Which Fabric item routes the stream?",["Eventstream","Dataflow Gen2","Warehouse","Deployment pipeline"],0,"Eventstream ingests and routes streaming data to destinations such as a KQL database."],
+["Ingest and transform","For incremental loading from a source table, what should you store between runs?",["The report theme","A watermark such as the last loaded timestamp or key","Every source row twice","The capacity name only"],1,"A watermark lets each run load only new or changed rows."],
+["Monitor and optimize","Users report slow Fabric jobs and throttling. Where do you check capacity usage first?",["The Microsoft Fabric Capacity Metrics app","The report slicer pane","The Git history","The email settings"],0,"The Capacity Metrics app shows capacity unit usage, throttling and item impact."],
+["Monitor and optimize","A pipeline fails at night and the team must know at once. What should you configure?",["Failure alerts or notifications on the pipeline run","A larger report page","A new shortcut","A bookmark"],0,"Alerts on failure make operational problems visible without manual checks."],
+["Monitor and optimize","Old Delta table versions consume storage and are no longer needed. Which maintenance action removes files beyond retention?",["VACUUM","OPTIMIZE only","ZORDER only","A slicer refresh"],0,"VACUUM removes files that are no longer referenced and beyond the retention period."] ]}
+};
+let quiz=null,idx=0,answers=[];
+function startQuiz(key){quiz=QUIZZES[key];idx=0;answers=new Array(quiz.questions.length).fill(null);document.getElementById("start").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");render();window.scrollTo(0,0)}
+function render(){const q=quiz.questions[idx];document.getElementById("qmeta").textContent=quiz.name+" question "+(idx+1)+" of "+quiz.questions.length+" · "+q[0];document.getElementById("bar").style.width=(idx/quiz.questions.length*100)+"%";document.getElementById("question").textContent=q[1];document.getElementById("warn").classList.add("hidden");document.getElementById("back").style.visibility=idx===0?"hidden":"visible";document.getElementById("next").textContent=idx===quiz.questions.length-1?"See my weak domain score":"Next question";document.getElementById("options").innerHTML=q[2].map(function(o,i){return '<label class="option"><input type="radio" name="opt" value="'+i+'"'+(answers[idx]===i?" checked":"")+'>'+o+'</label>'}).join("")}
+function save(){const s=document.querySelector('input[name="opt"]:checked');if(!s)return false;answers[idx]=Number(s.value);return true}
+function goBack(){save();if(idx>0){idx--;render()}}
+function goNext(){if(!save()){document.getElementById("warn").classList.remove("hidden");return}if(idx<quiz.questions.length-1){idx++;render();window.scrollTo(0,0)}else{showResults()}}
+function showResults(){document.getElementById("quiz").classList.add("hidden");document.getElementById("results").classList.remove("hidden");const domains={};let score=0;quiz.questions.forEach(function(q,i){if(!domains[q[0]])domains[q[0]]={right:0,total:0};domains[q[0]].total++;if(answers[i]===q[3]){domains[q[0]].right++;score++}});let weak=null,weakPct=101;Object.keys(domains).forEach(function(d){const p=Math.round(domains[d].right/domains[d].total*100);if(p<weakPct){weakPct=p;weak=d}});document.getElementById("scoreTitle").textContent="You scored "+score+" of "+quiz.questions.length+" on "+quiz.name;document.getElementById("scoreText").textContent=score>=8?"Strong base. Polish your weakest domain and practice under time pressure.":score>=5?"Good start. Your weakest domain is where focused study will pay off fastest.":"This is your map, not your verdict. Start with the weakest domain and rebuild step by step.";document.getElementById("domains").innerHTML=Object.keys(domains).map(function(d){const p=Math.round(domains[d].right/domains[d].total*100);return '<div class="domain"><div class="domainhead"><span>'+d+'</span><span>'+domains[d].right+" of "+domains[d].total+" · "+p+'%</span></div><div class="track"><div class="fill'+(d===weak?" weak":"")+'" style="width:'+p+'%"></div></div></div>'}).join("");document.getElementById("weakTitle").textContent="Your weak domain: "+weak+" at "+weakPct+"%";document.getElementById("weakText").textContent="Study this domain first. Use the skills map to plan the next 14 days, then use the course lessons and practice questions to close the gap.";document.getElementById("review").innerHTML=quiz.questions.map(function(q,i){const ok=answers[i]===q[3];return '<div class="review"><p><strong>'+(i+1)+". "+q[0]+'</strong></p><p>'+q[1]+'</p><p class="'+(ok?"ok":"bad")+'">'+(ok?"Correct.":"Not yet.")+" Correct answer: "+q[2][q[3]]+'</p><p>'+q[4]+'</p></div>'}).join("");window.scrollTo(0,0)}
+function unlockOffer(){document.getElementById("offerTitle").textContent=quiz.offerTitle;document.getElementById("offerText").textContent=quiz.offerText;document.getElementById("offerLink").href=quiz.urlParts.join(quiz.joiner);document.getElementById("offer").classList.remove("hidden");document.getElementById("unlock").classList.add("hidden");document.getElementById("gateText").textContent="Unlocked. Your offer is below."}
+</script>
+</body></html>
