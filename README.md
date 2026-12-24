@@ -60,3 +60,19 @@ Reddit and Microsoft community participation from Isaac Golan is pro tips only. 
 
 Learn Build Master.
 Isaac Golan, Online BI Academy
+
+
+## Model Verdict by Isaac Golan
+
+Model Verdict by Isaac Golan is a free diagnostic quiz for PL 300 and DP 700 learners. It asks practical questions, shows where your model judgment is strong, and points to the next topic to repair. Take the diagnostic quiz here: [Model Verdict Diagnostic Quiz by Isaac Golan](https://isaacgolanofficial.github.io/microsoft-bi-roadmap-by-isaac-golan/)
+
+Use your result with the free PL 300 and DP 700 Exam Skills Map by Isaac Golan: https://isaac-golan.kit.com/pl300dp700skillsmap
+
+The skills map helps you turn a quiz result into a study order across modeling, DAX, security, governance, Fabric engineering and SQL foundations.
+
+## Full Course Names and Links
+
+1. [PL 300 Microsoft Power BI Data Analyst Certification Prep by Isaac Golan](https://www.udemy.com/course/pl-300-microsoft-power-bi-data-analyst-certification-prep-2027/?referralCode=C39F7E29B9E9B9F8A9F6)
+2. [DP 700 Microsoft Fabric Data Engineer Certification Prep by Isaac Golan](https://www.udemy.com/course/microsoft-fabric-data-engineering-hands-on-bootcamp/?referralCode=70135D0F5C7D2CE9A44C)
+
+Disclosure: Isaac Golan teaches the paid courses linked above and earns revenue when learners enroll through those links. The diagnostic quiz and the skills map are free study aids. They do not promise an exam result.
